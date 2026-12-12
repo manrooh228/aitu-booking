@@ -8,7 +8,7 @@ Diagrams: [System Context](diagrams/export/system-context.png) · [Use Case](dia
 
 AITU Booking is a **client–server system with a modular monolith backend**.
 
-- **Clients:** iOS app (Swift, SwiftUI), the admin web panel (React), and later an Android app (Kotlin, Jetpack Compose).
+- **Clients:** Mobile app (Flutter, dart ), the admin web panel (React), and later an Android app (Kotlin, Jetpack Compose).
 - **Backend:** one FastAPI application divided into modules with clear boundaries (auth, rooms, reservations, schedule, consultations, keys, realtime, notifications).
 - **Database:** one PostgreSQL instance.
 

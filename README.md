@@ -31,7 +31,7 @@ The project aims to provide a single system for viewing availability, making res
 
 ## Project scope
 
-The initial development stage focuses on room booking through the interactive map, the iOS application, schedule management, and the web administration panel. Consultation booking and the Android application are planned as subsequent stages of the diploma project.
+The initial development stage focuses on room booking through the interactive map, the cross-platform Flutter application for iOS and Android, schedule management, and the web administration panel. Consultation booking is planned for a subsequent stage of the diploma project.
 
 A complete application is not required for the first pre-defense. This stage focuses on research, requirements, comparisons, architecture, interface designs, verification planning, and a traceable record of team contributions.
 
@@ -65,8 +65,7 @@ A complete application is not required for the first pre-defense. This stage foc
 
 | Component | Proposed technology | Purpose |
 | --- | --- | --- |
-| iOS application | Swift, SwiftUI | Mobile interface and interactive room map for iPhone |
-| Android application | Kotlin, Jetpack Compose, Android SDK | Mobile interface and interactive room map for Android devices |
+| Mobile application (iOS and Android) | Flutter, Dart | 	Shared mobile interface, interactive campus map, room booking, and consultations |
 | Backend | Python, FastAPI | API, booking rules, schedule processing, and authorization |
 | Database | PostgreSQL | Rooms, schedules, users, consultations, and reservations |
 | Administration panel | Web application | Schedule import, room management, and key tracking |
@@ -80,7 +79,7 @@ These choices are discussed in the technology comparison. The backend and databa
 admin-web/    Web administration panel
 android/      Android application (Kotlin and Jetpack Compose)
 backend/      FastAPI application, database models, migrations, and tests
-ios/          iOS application (Swift and SwiftUI)
+mobile-app/          Mobile application (Flutter, Dart)
 docs/         Research, comparisons, requirements, architecture, UX designs, plans, and feedback
   diagrams/   Editable diagram sources and readable exports
   ux/         Exported interface screens
@@ -96,14 +95,12 @@ The system is designed as a client–server application. The iOS application, th
 
 ```mermaid
 flowchart LR
-    IOS["iOS App"] -->|"REST API"| API["FastAPI Backend"]
-    ANDROID["Android App"] -->|"REST API"| API
+    Mobile app ["iOS, Android App"] -->|"REST API"| API["FastAPI Backend"]
     ADMIN["Admin Web Panel"] -->|"REST API and schedule PDF upload"| API
 
     API <-->|"Read and write"| DB[("PostgreSQL")]
 
-    API -.->|"WebSocket availability updates"| IOS
-    API -.->|"WebSocket availability updates"| ANDROID
+    API -.->|"WebSocket availability updates"| IOS, ANDROID app
     API -.->|"WebSocket availability updates"| ADMIN
 ```
 
@@ -149,7 +146,7 @@ Each completed task should link to the corresponding document, commit, or pull/m
 ## Project links
 
 - [YouTrack task board](https://aitu-booking.youtrack.cloud/agiles/204-1/current)
-- [Figma design](https://www.figma.com/design/VDu3NBrZE9RSqq8gShbb71/AITU-Booking-%E2%80%94-Pre-defense-prototype?node-id=0-1&p=f&t=ibV3acw12wivs0yX-0)
+- [Figma design](https://www.figma.com/design/gqiWuh6bSefrdoaUbTJpR8/AITU-Booking-%C2%B7-Mobile-experience?node-id=0-1&t=PK4SwmdtjVHDRurz-1)
 
 ## First pre-defense submission
 

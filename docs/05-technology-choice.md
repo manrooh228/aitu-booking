@@ -17,7 +17,7 @@ The choices are evaluated against the following requirements. Each one has an id
 
 | ID | Requirement |
 |---|---|
-| R1 | Provide an iOS application, an Android application, and an administrator web panel. |
+| R1 | Provide a mobile  applicatio and an administrator web panel. |
 | R2 | Prevent overlapping room bookings, including bookings submitted at the same moment. |
 | R3 | Check room availability against the university timetable. |
 | R4 | Update availability on connected devices without manual refresh. |
@@ -49,11 +49,11 @@ Performance has not been measured yet. The comparison therefore relies on docume
 | Team skills | Matches current Swift and Kotlin skills | Requires Dart, not used elsewhere | Requires TypeScript and React, not used elsewhere |
 | Deployment | Standard App Store and Google Play process | Same stores plus the Flutter toolchain | Same stores plus the Node.js toolchain |
 
-**Selected: Swift + SwiftUI for iOS and Kotlin + Jetpack Compose for Android.**
+**Selected: Flutter(Dart) + Jetpack Compose for Android.**
 
-The project needs separate iOS and Android applications (R1). A cross-platform framework would save effort on only two of the three clients, because the administrator panel is a separate web codebase anyway. Real-time availability (R4) depends on reliable reconnection and on reloading data when the app returns to the foreground, and native APIs provide this directly, without a third-party bridge. The team already works in Swift and Kotlin, while a cross-platform framework would add a language that no other part of the project uses.
+The project requires mobile applications for both iOS and Android (R1). Flutter was selected because it provides a shared codebase for both platforms, reducing duplicated development and helping the team maintain consistent interfaces and behavior. It also supports REST APIs, WebSocket connections, push notifications, application lifecycle handling, and the interactive campus map required by the project (R4).
 
-The trade-off is that the user interface is written twice. To keep the two apps consistent, the booking rules (R2, R3, R7) are enforced only on the server, and the clients only display the results.
+The administration panel remains a separate web application because it supports different users and workflows. The main trade-off is that the team must work with Dart and may occasionally require platform-specific integration. Booking rules, conflict prevention, and access restrictions (R2, R3, R7) are enforced by the backend, while the Flutter application displays the results and manages user interactions.
 
 ## 5. Backend Framework
 

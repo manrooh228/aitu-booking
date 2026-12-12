@@ -23,7 +23,7 @@ Build a mobile application and a web administration panel.
 Implement booking-status updates and reminders.
 Evaluate the system through functional, integration, and concurrency testing.
 ## Project Scope
-The first version focuses on room booking through the interactive map, schedule import, and administrative key tracking. Mobile development will begin with iOS using Swift/SwiftUI. An Android application using Kotlin and the complete consultation-booking workflow are planned for later stages of the diploma project.
+The first version focuses on room booking through the interactive map, schedule import, and administrative key tracking. Mobile development will begin with Flutter, Dart.
 The proposed technology stack includes FastAPI for the backend, PostgreSQL for the main database, and a web application for the administration panel. These choices will be justified in the technology comparison.
 The planned key-handling process records the student’s signature and university ID card as a deposit when a key is issued. When the key is returned, the administrator records the return of the ID card.
 ## Expected Outcomes
