@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -140,7 +142,9 @@ class _AuthScreenState extends State<AuthScreen> {
             hintText: hint,
             suffixIcon: password
                 ? IconButton(
-                    tooltip: _hidden ? 'Показать пароль' : 'Скрыть пароль',
+                    tooltip: _hidden
+                        ? context.tr('Показать пароль')
+                        : context.tr('Скрыть пароль'),
                     onPressed: () => setState(() => _hidden = !_hidden),
                     icon: Icon(
                       _hidden
@@ -162,10 +166,12 @@ class _AuthScreenState extends State<AuthScreen> {
     child: ScreenBody(
       children: [
         FormHeading(
-          title: widget.register ? 'Создать аккаунт' : 'С возвращением!',
+          title: widget.register
+              ? context.tr('Создать аккаунт')
+              : context.tr('С возвращением!'),
           subtitle: widget.register
-              ? 'Регистрация по почте университета.'
-              : 'Войди с университетской почтой.',
+              ? context.tr('Регистрация по почте университета.')
+              : context.tr('Войди с университетской почтой.'),
           enabled: !_busy,
         ),
         const SizedBox(height: 42),
@@ -177,28 +183,37 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 if (widget.register)
                   field(
-                    label: 'Имя и фамилия',
-                    hint: 'Как к тебе обращаться',
+                    label: context.tr('Имя и фамилия'),
+                    hint: context.tr('Как к тебе обращаться'),
                     id: 'name',
                     controller: _name,
-                    validator: (v) =>
-                        (v ?? '').trim().isEmpty ? 'Введи имя и фамилию' : null,
+                    validator: (v) => (v ?? '').trim().isEmpty
+                        ? context.tr('Введи имя и фамилию')
+                        : null,
                   ),
                 field(
-                  label: 'Университетская почта',
+                  label: context.tr('Университетская почта'),
                   hint: 'name@astanait.edu.kz',
                   id: 'email',
                   controller: _email,
                   email: true,
-                  validator: validateEmail,
+                  validator: (v) {
+                    final error = validateEmail(v);
+                    return error == null ? null : context.tr(error);
+                  },
                 ),
                 field(
-                  label: 'Пароль',
-                  hint: widget.register ? 'Придумай пароль' : 'Введи пароль',
+                  label: context.tr('Пароль'),
+                  hint: widget.register
+                      ? context.tr('Придумай пароль')
+                      : context.tr('Введи пароль'),
                   id: 'password',
                   controller: _password,
                   password: true,
-                  validator: validatePassword,
+                  validator: (v) {
+                    final error = validatePassword(v);
+                    return error == null ? null : context.tr(error);
+                  },
                 ),
               ],
             ),
@@ -209,15 +224,17 @@ class _AuthScreenState extends State<AuthScreen> {
         const Spacer(),
         ActionButton(
           key: const ValueKey('submit'),
-          text: widget.register ? 'Продолжить' : 'Войти',
+          text: widget.register
+              ? context.tr('Продолжить')
+              : context.tr('Войти'),
           busy: _busy,
           onPressed: _submit,
         ),
         const SizedBox(height: 13),
         ActionButton(
           text: widget.register
-              ? 'Уже есть аккаунт? Войти'
-              : 'Нет аккаунта? Создать',
+              ? context.tr('Уже есть аккаунт? Войти')
+              : context.tr('Нет аккаунта? Создать'),
           secondary: true,
           onPressed: _busy
               ? null

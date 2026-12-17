@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 Duration motionDuration(BuildContext context, int milliseconds) =>
@@ -36,9 +38,11 @@ class ScreenBody extends StatelessWidget {
     super.key,
     required this.children,
     this.bottomPadding = 40,
+    this.fillViewport = true,
   });
   final List<Widget> children;
   final double bottomPadding;
+  final bool fillViewport;
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -49,20 +53,24 @@ class ScreenBody extends StatelessWidget {
             builder: (context, constraints) => SingleChildScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.fromLTRB(22, 16, 22, bottomPadding),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: (constraints.maxHeight - 16 - bottomPadding).clamp(
-                    0,
-                    double.infinity,
-                  ),
-                ),
-                child: IntrinsicHeight(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
-                  ),
-                ),
-              ),
+              child: !fillViewport
+                  ? Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: children,
+                    )
+                  : ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: (constraints.maxHeight - 16 - bottomPadding)
+                            .clamp(0, double.infinity),
+                      ),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: children,
+                        ),
+                      ),
+                    ),
             ),
           ),
         ),
@@ -128,7 +136,7 @@ class _ActionButtonState extends State<ActionButton> {
             ),
             child: widget.busy
                 ? Semantics(
-                    label: 'Загрузка',
+                    label: context.tr('Загрузка'),
                     child: SizedBox(
                       width: 21,
                       height: 21,
@@ -159,7 +167,7 @@ class ErrorMessage extends StatelessWidget {
           child: Semantics(
             liveRegion: true,
             child: Text(
-              message!,
+              context.tr(message!),
               style: TextStyle(
                 color: Theme.of(context).colorScheme.error,
                 fontSize: 14,
@@ -196,7 +204,7 @@ class FormHeading extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-          child: const Text('‹ Назад'),
+          child: Text(context.tr('‹ Назад')),
         ),
         const SizedBox(height: 36),
         Text(

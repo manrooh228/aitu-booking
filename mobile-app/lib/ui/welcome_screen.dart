@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../auth/auth_repository.dart';
@@ -141,13 +143,15 @@ class _WelcomeScreenState extends State<WelcomeScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Добро пожаловать в',
+                context.tr('Добро пожаловать в'),
                 style: theme.textTheme.bodySmall?.copyWith(fontSize: 18),
               ),
               Text('AITU Booking', style: theme.textTheme.headlineLarge),
               const SizedBox(height: 14),
               Text(
-                'Найди свободную аудиторию или запишись\nна консультацию к преподавателю.',
+                context.tr(
+                  'Найди свободную аудиторию или запишись\nна консультацию к преподавателю.',
+                ),
                 style: theme.textTheme.bodySmall,
               ),
             ],
@@ -161,10 +165,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ActionButton(text: 'Войти', onPressed: () => open(false)),
+              ActionButton(
+                text: context.tr('Войти'),
+                onPressed: () => open(false),
+              ),
               const SizedBox(height: 12),
               ActionButton(
-                text: 'Создать аккаунт',
+                text: context.tr('Создать аккаунт'),
                 secondary: true,
                 onPressed: () => open(true),
               ),

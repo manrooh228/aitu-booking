@@ -1,7 +1,10 @@
+import '../l10n/app_localizations.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../auth/auth_repository.dart';
 import 'components.dart';
+import 'profile_screen.dart';
 import 'welcome_screen.dart';
 
 void enterHome(BuildContext context, AuthRepository repository, AuthUser user) {
@@ -48,7 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) => ScreenBody(
     children: [
       const Spacer(),
-      Text('Вы вошли', style: Theme.of(context).textTheme.headlineMedium),
+      Text(
+        context.tr('Вы вошли'),
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
       const SizedBox(height: 16),
       Text(widget.user.name, style: const TextStyle(fontSize: 22)),
       const SizedBox(height: 8),
@@ -56,7 +62,23 @@ class _HomeScreenState extends State<HomeScreen> {
       const Spacer(),
       ErrorMessage(error),
       const SizedBox(height: 24),
-      ActionButton(text: 'Выйти', busy: busy, onPressed: logout),
+      ActionButton(
+        text: context.tr('Открыть профиль'),
+        onPressed: busy
+            ? null
+            : () => Navigator.push(
+                context,
+                bookingRoute(
+                  context,
+                  ProfileScreen(
+                    repository: widget.repository,
+                    user: widget.user,
+                  ),
+                ),
+              ),
+      ),
+      const SizedBox(height: 12),
+      ActionButton(text: context.tr('Выйти'), busy: busy, onPressed: logout),
     ],
   );
 }

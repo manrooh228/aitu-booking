@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -125,106 +127,112 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 ? _code.selection.extentOffset
                 : _code.text.length)
             .clamp(0, 5);
-    return SizedBox(height: 61, child: LayoutBuilder(
-      builder: (context, constraints) {
-        final cell = (constraints.maxWidth - 45) / 6;
-        return SizedBox(
-          height: 61,
-          child: Stack(
-            children: [
-              ExcludeSemantics(
-                child: Stack(
-                  children: [
-                    Row(
-                      children: List.generate(
-                        6,
-                        (i) => Padding(
-                          padding: EdgeInsets.only(right: i == 5 ? 0 : 9),
-                          child: Container(
-                            width: cell,
-                            height: 61,
-                            decoration: BoxDecoration(
-                              color: colors.secondaryContainer,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              i < _code.text.length ? _code.text[i] : '',
-                              style: TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
-                                color: colors.onSecondaryContainer,
+    return SizedBox(
+      height: 61,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final cell = (constraints.maxWidth - 45) / 6;
+          return SizedBox(
+            height: 61,
+            child: Stack(
+              children: [
+                ExcludeSemantics(
+                  child: Stack(
+                    children: [
+                      Row(
+                        children: List.generate(
+                          6,
+                          (i) => Padding(
+                            padding: EdgeInsets.only(right: i == 5 ? 0 : 9),
+                            child: Container(
+                              width: cell,
+                              height: 61,
+                              decoration: BoxDecoration(
+                                color: colors.secondaryContainer,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              alignment: Alignment.center,
+                              child: Text(
+                                i < _code.text.length ? _code.text[i] : '',
+                                style: TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w800,
+                                  color: colors.onSecondaryContainer,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    AnimatedPositioned(
-                      duration: motionDuration(context, 160),
-                      curve: Curves.easeOut,
-                      left: index * (cell + 9),
-                      top: 0,
-                      width: cell,
-                      height: 61,
-                      child: AnimatedOpacity(
-                        duration: motionDuration(context, 120),
-                        opacity: _focus.hasFocus ? 1 : 0,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: colors.primary, width: 2),
+                      AnimatedPositioned(
+                        duration: motionDuration(context, 160),
+                        curve: Curves.easeOut,
+                        left: index * (cell + 9),
+                        top: 0,
+                        width: cell,
+                        height: 61,
+                        child: AnimatedOpacity(
+                          duration: motionDuration(context, 120),
+                          opacity: _focus.hasFocus ? 1 : 0,
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: colors.primary,
+                                width: 2,
+                              ),
+                            ),
                           ),
                         ),
                       ),
+                    ],
+                  ),
+                ),
+                // The real field stays on top for native selection, paste and autofill.
+                // Only its glyphs are transparent; semantics expose the actual code.
+                Positioned.fill(
+                  child: TextField(
+                    key: const ValueKey('code'),
+                    controller: _code,
+                    focusNode: _focus,
+                    enabled: !_busy && !_resending,
+                    keyboardType: TextInputType.number,
+                    textInputAction: TextInputAction.done,
+                    autofillHints: const [AutofillHints.oneTimeCode],
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(6),
+                    ],
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    showCursor: false,
+                    style: const TextStyle(
+                      color: Colors.transparent,
+                      fontSize: 24,
                     ),
-                  ],
-                ),
-              ),
-              // The real field stays on top for native selection, paste and autofill.
-              // Only its glyphs are transparent; semantics expose the actual code.
-              Positioned.fill(
-                child: TextField(
-                  key: const ValueKey('code'),
-                  controller: _code,
-                  focusNode: _focus,
-                  enabled: !_busy && !_resending,
-                  keyboardType: TextInputType.number,
-                  textInputAction: TextInputAction.done,
-                  autofillHints: const [AutofillHints.oneTimeCode],
-                  inputFormatters: [
-                    FilteringTextInputFormatter.digitsOnly,
-                    LengthLimitingTextInputFormatter(6),
-                  ],
-                  autocorrect: false,
-                  enableSuggestions: false,
-                  showCursor: false,
-                  style: const TextStyle(
-                    color: Colors.transparent,
-                    fontSize: 24,
+                    cursorColor: Colors.transparent,
+                    decoration: InputDecoration(
+                      labelText: context.tr('Код из письма'),
+                      floatingLabelBehavior: FloatingLabelBehavior.never,
+                      labelStyle: TextStyle(color: Colors.transparent),
+                      filled: false,
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      disabledBorder: InputBorder.none,
+                    ),
+                    onChanged: (_) {
+                      if (_error != null) setState(() => _error = null);
+                    },
+                    onSubmitted: (_) => _verify(),
                   ),
-                  cursorColor: Colors.transparent,
-                  decoration: const InputDecoration(
-                    labelText: 'Код из письма',
-                    floatingLabelBehavior: FloatingLabelBehavior.never,
-                    labelStyle: TextStyle(color: Colors.transparent),
-                    filled: false,
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    disabledBorder: InputBorder.none,
-                  ),
-                  onChanged: (_) {
-                    if (_error != null) setState(() => _error = null);
-                  },
-                  onSubmitted: (_) => _verify(),
                 ),
-              ),
-            ],
-          ),
-        );
-      },
-    ));
+              ],
+            ),
+          );
+        },
+      ),
+    );
   }
 
   @override
@@ -233,15 +241,15 @@ class _VerificationScreenState extends State<VerificationScreen> {
     child: ScreenBody(
       children: [
         FormHeading(
-          title: 'Проверь почту',
-          subtitle: 'Код для подтверждения регистрации',
+          title: context.tr('Проверь почту'),
+          subtitle: context.tr('Код для подтверждения регистрации'),
           enabled: !_busy && !_resending,
         ),
         const SizedBox(height: 7),
         Text(widget.email, style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 55),
-        const Text(
-          'Код из письма',
+        Text(
+          context.tr('Код из письма'),
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 14),
@@ -259,8 +267,8 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 )
               : Text(
                   _seconds > 0
-                      ? 'Отправить код повторно через $_seconds с'
-                      : 'Отправить код повторно',
+                      ? context.strings.resendIn(_seconds)
+                      : context.tr('Отправить код повторно'),
                 ),
         ),
         ErrorMessage(_resendError),
@@ -268,7 +276,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
         const Spacer(),
         ActionButton(
           key: const ValueKey('verify'),
-          text: 'Подтвердить и войти',
+          text: context.tr('Подтвердить и войти'),
           busy: _busy,
           onPressed: _resending ? null : _verify,
         ),

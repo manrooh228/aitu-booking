@@ -24,6 +24,8 @@ class FakeAuthRepository implements AuthRepository {
     return const AuthUser(
       name: 'Адильбек Арман',
       email: 'student@astanait.edu.kz',
+      group: 'SE-2411',
+      studentId: '244367',
     );
   }
 

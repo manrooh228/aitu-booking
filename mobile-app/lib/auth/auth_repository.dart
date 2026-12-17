@@ -1,7 +1,16 @@
 class AuthUser {
-  const AuthUser({required this.name, required this.email});
+  const AuthUser({
+    required this.name,
+    required this.email,
+    this.group,
+    this.studentId,
+    this.photoUrl,
+  });
   final String name;
   final String email;
+  final String? group;
+  final String? studentId;
+  final String? photoUrl;
 }
 
 class AuthException implements Exception {
