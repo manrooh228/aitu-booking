@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: aitu_booking
+      POSTGRES_USER: aitu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - aitu_pgdata:/var/lib/postgresql/data
+
+volumes:
+  aitu_pgdata:
