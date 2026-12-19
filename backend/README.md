@@ -2,34 +2,33 @@
 
 FastAPI-сервис авторизации для PostgreSQL. Реализованы `POST /auth/register`, `POST /auth/verify-email`, `POST /auth/resend-code`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` и `GET /health`. OpenAPI доступен на `/docs`.
 
-## Локальный запуск
+## Регистрация на симуляторе
 
-Из корня репозитория запустите PostgreSQL из `compose.yaml`:
-
-```sh
-docker compose up -d db
-```
-
-Задайте `POSTGRES_PASSWORD` для Compose и тот же пароль в `DATABASE_URL`. Затем из папки `backend`:
+Из корня репозитория:
 
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-export DATABASE_URL='postgresql+psycopg://aitu:YOUR_PASSWORD@localhost:5433/aitu_booking'
-export SMTP_HOST='smtp.example.com'
-export SMTP_PORT=465
-export SMTP_FROM='booking@example.com'
-export SMTP_USER='booking@example.com'
-export SMTP_PASSWORD='YOUR_SMTP_PASSWORD'
-uvicorn app.main:app --reload
+export POSTGRES_PASSWORD=aitu_local_password
+docker compose up --build -d
+curl http://127.0.0.1:8001/health
 ```
 
-Для локальной разработки без SMTP вместо переменных SMTP можно включить `ENVIRONMENT=development` и `AUTH_DEV_CODE=1`. Тогда код подтверждения `123456` принимается только в этом режиме. Не включайте его на публичном сервере.
+В ответе `/health` должно быть `{"status":"ok"}`. Docker Compose запускает PostgreSQL и FastAPI. По умолчанию API доступен на порту `8001`; его можно изменить переменной `API_PORT`. Для локальной разработки без SMTP API использует код подтверждения `123456`. Этот режим не предназначен для публичного сервера.
+
+Для iOS-симулятора в другом терминале:
+
+```sh
+cd mobile-app
+flutter pub get
+flutter run --dart-define=AUTH_API_URL=http://127.0.0.1:8001/
+```
+
+Для Android-эмулятора используй `flutter run --dart-define=AUTH_API_URL=http://10.0.2.2:8001/`. В приложении нажми «Создать аккаунт», введи новое имя, адрес с доменом `@astanait.edu.kz` и пароль длиной от восьми символов. На экране подтверждения введи `123456`. После этого откроется «Вы вошли» и станет доступен профиль. Для повторной проверки нужна другая почта: повторная регистрация существующего адреса вернёт 409.
+
+В локальном режиме база сохраняется в Docker volume `aitu_pgdata`. API-документация: http://127.0.0.1:8001/docs.
 
 Почта нормализуется: пробелы по краям удаляются, регистр приводится к нижнему. Разрешён только точный домен `@astanait.edu.kz`. Пароль не меняется, в базе хранится хеш scrypt. Код действует 10 минут, повторная отправка доступна через 30 секунд, после пяти неверных попыток нужен новый код. Сессия действует семь дней; выход отзывает её токен. Токены и коды в базе хранятся в виде SHA-256. Ответы авторизации содержат `name`, `email`, `group`, `student_id`; новые пользователи получают `null` для группы и ID.
 
-Сервис пока не подключён к Flutter-клиенту. Реальный SMTP нужен для подтверждения вне локального режима. Таблицы создаются при старте сервиса; для дальнейшего развития схемы понадобятся миграции.
+Flutter-клиент подключается к API параметром `AUTH_API_URL`. Реальный SMTP нужен для подтверждения вне локального режима. Таблицы создаются при старте сервиса; для дальнейшего развития схемы понадобятся миграции.
 
 Тесты из корня репозитория:
 

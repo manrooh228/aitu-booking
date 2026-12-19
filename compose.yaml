@@ -4,11 +4,28 @@ services:
     environment:
       POSTGRES_DB: aitu_booking
       POSTGRES_USER: aitu
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:
       - aitu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aitu -d aitu_booking"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://aitu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/aitu_booking
+      ENVIRONMENT: development
+      AUTH_DEV_CODE: "1"
+    ports:
+      - "127.0.0.1:${API_PORT:-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   aitu_pgdata:

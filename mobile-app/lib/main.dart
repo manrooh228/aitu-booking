@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'auth/auth_repository.dart';
 import 'auth/fake_auth_repository.dart';
+import 'auth/api_auth_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'settings/app_settings.dart';
 import 'ui/theme.dart';
@@ -22,12 +23,13 @@ Future<void> main() async {
     /* Defaults remain usable. */
   }
   const demo = bool.fromEnvironment('AUTH_DEMO') && !kReleaseMode;
-  runApp(
-    BookingApp(
-      repository: demo ? FakeAuthRepository() : UnconfiguredAuthRepository(),
-      settings: settings,
-    ),
-  );
+  const apiUrl = String.fromEnvironment('AUTH_API_URL');
+  final AuthRepository repository = demo
+      ? FakeAuthRepository()
+      : apiUrl.isNotEmpty
+      ? ApiAuthRepository(apiUrl)
+      : UnconfiguredAuthRepository();
+  runApp(BookingApp(repository: repository, settings: settings));
 }
 
 class BookingApp extends StatefulWidget {
