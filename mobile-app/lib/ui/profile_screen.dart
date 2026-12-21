@@ -23,9 +23,13 @@ class ProfileScreen extends StatefulWidget {
     super.key,
     required this.repository,
     required this.user,
+    this.embedded = false,
+    this.scrollController,
   });
   final AuthRepository repository;
   final AuthUser user;
+  final bool embedded;
+  final ScrollController? scrollController;
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
@@ -268,15 +272,17 @@ class _ProfileScreenState extends State<ProfileScreen>
     return PopScope(
       canPop: !_busy,
       child: ScreenBody(
+        scrollController: widget.scrollController,
         fillViewport: false,
         children: [
           Row(
             children: [
-              IconButton(
-                tooltip: context.tr('‹ Назад'),
-                onPressed: _busy ? null : () => Navigator.pop(context),
-                icon: const Icon(Icons.chevron_left_rounded),
-              ),
+              if (!widget.embedded)
+                IconButton(
+                  tooltip: context.tr('‹ Назад'),
+                  onPressed: _busy ? null : () => Navigator.pop(context),
+                  icon: const Icon(Icons.chevron_left_rounded),
+                ),
               Expanded(
                 child: Text(
                   context.tr('Профиль'),
