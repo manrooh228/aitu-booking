@@ -26,6 +26,47 @@ ThemeData bookingTheme(Brightness brightness) {
   );
   return base.copyWith(
     scaffoldBackgroundColor: background,
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: ButtonStyle(
+        side: const WidgetStatePropertyAll(BorderSide.none),
+        shape: WidgetStatePropertyAll(
+          RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+        ),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? (dark ? const Color(0xFF222438) : Colors.white)
+              : secondary,
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? scheme.onSecondaryContainer
+              : muted,
+        ),
+      ),
+    ),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: dark ? background : Colors.white,
+      indicatorColor: secondary,
+      height: 72,
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => TextStyle(
+          fontFamily: 'Manrope',
+          fontSize: 10,
+          fontWeight: FontWeight.w600,
+          color: states.contains(WidgetState.selected)
+              ? scheme.onSecondaryContainer
+              : muted,
+        ),
+      ),
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(
+          size: 22,
+          color: states.contains(WidgetState.selected)
+              ? scheme.onSecondaryContainer
+              : muted,
+        ),
+      ),
+    ),
     textTheme: base.textTheme.copyWith(
       headlineLarge: TextStyle(
         fontFamily: 'Manrope',

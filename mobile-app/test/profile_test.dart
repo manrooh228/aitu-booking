@@ -156,7 +156,13 @@ void main() {
       await selectTheme(tester, 'dark');
       await tap(tester, key('language-setting'));
       await tap(tester, key('language-en'));
-      expect(find.text('Profile'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(ProfileScreen),
+          matching: find.text('Profile'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Student ID'), findsOneWidget);
       await tap(tester, key('profile-logout'));
       await tap(tester, find.text('Cancel'));

@@ -18,7 +18,7 @@ services:
   api:
     build: ./backend
     environment:
-      DATABASE_URL: postgresql+psycopg://aitu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/aitu_booking
+      DATABASE_URL: postgresql+asyncpg://aitu:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@db:5432/aitu_booking
       ENVIRONMENT: development
       AUTH_DEV_CODE: "1"
     ports:

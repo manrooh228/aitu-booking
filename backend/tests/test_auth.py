@@ -1,25 +1,34 @@
 import os
 import tempfile
 import unittest
+import asyncio
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 _db = tempfile.TemporaryDirectory()
-os.environ['DATABASE_URL'] = f"sqlite:///{Path(_db.name) / 'test.db'}"
+os.environ['DATABASE_URL'] = f"sqlite+aiosqlite:///{Path(_db.name) / 'test.db'}"
 os.environ['ENVIRONMENT'] = 'development'
 os.environ['AUTH_DEV_CODE'] = '1'
 
-from app.main import app, SessionLocal, User, Verification, utcnow  # noqa: E402
+from app.main import app, SessionLocal, User, Verification, LoginSession, utcnow  # noqa: E402
 
 
 class AuthTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
-        with SessionLocal() as db:
-            db.query(Verification).delete()
-            db.query(User).delete()
-            db.commit()
+        self.client.__enter__()
+        async def clear():
+            from sqlalchemy import delete
+            async with SessionLocal() as db:
+                await db.execute(delete(Verification))
+                await db.execute(delete(LoginSession))
+                await db.execute(delete(User))
+                await db.commit()
+        asyncio.run(clear())
+
+    def tearDown(self):
+        self.client.__exit__(None, None, None)
 
     def test_register_verify_login_logout(self):
         data = {'name': 'Test Student', 'email': '  TEST@ASTANAIT.EDU.KZ  ', 'password': 'Password123'}
@@ -47,10 +56,13 @@ class AuthTests(unittest.TestCase):
         self.assertEqual(self.client.post('/auth/register', json=data).status_code, 202)
         self.assertEqual(self.client.post('/auth/register', json=data).status_code, 409)
         self.assertEqual(self.client.post('/auth/resend-code', json={'email': data['email']}).status_code, 429)
-        with SessionLocal() as db:
-            record = db.get(Verification, 1)
-            record.resend_after = utcnow()
-            db.commit()
+        async def permit_resend():
+            from sqlalchemy import select
+            async with SessionLocal() as db:
+                record = await db.scalar(select(Verification))
+                record.resend_after = utcnow()
+                await db.commit()
+        asyncio.run(permit_resend())
         self.assertEqual(self.client.post('/auth/resend-code', json={'email': data['email']}).status_code, 202)
 
 
