@@ -102,7 +102,7 @@ void main() {
       expect(find.byType(ProfileScreen), findsOneWidget);
       expect(find.byType(NavigationBar), findsOneWidget);
       await tap(t, tab('Бронирование'));
-      expect(find.text('Вы вошли'), findsOneWidget);
+      expect(find.text('Демо-режим'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

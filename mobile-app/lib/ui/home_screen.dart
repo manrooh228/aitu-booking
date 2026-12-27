@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../auth/auth_repository.dart';
 import 'components.dart';
 import 'profile_screen.dart';
-import 'welcome_screen.dart';
+import '../booking/booking_repository.dart';
+import '../booking/booking_screen.dart';
 import '../campus/repositories.dart';
 import '../campus/screens.dart';
 
@@ -13,73 +14,6 @@ void enterHome(BuildContext context, AuthRepository repository, AuthUser user) {
   Navigator.of(context).pushAndRemoveUntil(
     bookingRoute(context, HomeScreen(repository: repository, user: user)),
     (_) => false,
-  );
-}
-
-class BookingPlaceholder extends StatefulWidget {
-  const BookingPlaceholder({
-    super.key,
-    required this.repository,
-    required this.user,
-    required this.scrollController,
-    required this.openProfile,
-  });
-  final AuthRepository repository;
-  final AuthUser user;
-  final ScrollController scrollController;
-  final VoidCallback openProfile;
-  @override
-  State<BookingPlaceholder> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<BookingPlaceholder> {
-  bool busy = false;
-  String? error;
-  Future<void> logout() async {
-    if (busy) return;
-    setState(() {
-      busy = true;
-      error = null;
-    });
-    try {
-      await widget.repository.logout();
-      if (!mounted) return;
-      Navigator.of(context).pushAndRemoveUntil(
-        bookingRoute(context, WelcomeScreen(repository: widget.repository)),
-        (_) => false,
-      );
-    } catch (_) {
-      if (mounted) {
-        setState(() => error = 'Не удалось выйти. Попробуй ещё раз.');
-      }
-    } finally {
-      if (mounted) setState(() => busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => ScreenBody(
-    scrollController: widget.scrollController,
-    children: [
-      const Spacer(),
-      Text(
-        context.tr('Вы вошли'),
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      const SizedBox(height: 16),
-      Text(widget.user.name, style: const TextStyle(fontSize: 22)),
-      const SizedBox(height: 8),
-      Text(widget.user.email),
-      const Spacer(),
-      ErrorMessage(error),
-      const SizedBox(height: 24),
-      ActionButton(
-        text: context.tr('Открыть профиль'),
-        onPressed: busy ? null : widget.openProfile,
-      ),
-      const SizedBox(height: 12),
-      ActionButton(text: context.tr('Выйти'), busy: busy, onPressed: logout),
-    ],
   );
 }
 
@@ -111,15 +45,11 @@ class _ShellState extends State<HomeScreen>
 
   int selected = 0;
   final scrolls = List.generate(4, (_) => ScrollController());
+  final bookings = FakeBookingRepository();
   late final consultations = FakeConsultationRepository(widget.user.email);
   late final chats = FakeChatRepository(widget.user.email);
   late final pages = <Widget>[
-    BookingPlaceholder(
-      repository: widget.repository,
-      user: widget.user,
-      scrollController: scrolls[0],
-      openProfile: () => select(3),
-    ),
+    BookingScreen(repository: bookings, scroll: scrolls[0]),
     ConsultationsScreen(
       repository: consultations,
       user: widget.user.email,
@@ -139,6 +69,7 @@ class _ShellState extends State<HomeScreen>
     for (final s in scrolls) {
       s.dispose();
     }
+    bookings.dispose();
     consultations.dispose();
     chats.dispose();
     super.dispose();

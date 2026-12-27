@@ -40,11 +40,13 @@ class ScreenBody extends StatelessWidget {
     this.bottomPadding = 40,
     this.fillViewport = true,
     this.scrollController,
+    this.scrollPhysics,
   });
   final List<Widget> children;
   final double bottomPadding;
   final bool fillViewport;
   final ScrollController? scrollController;
+  final ScrollPhysics? scrollPhysics;
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -54,6 +56,7 @@ class ScreenBody extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
               controller: scrollController,
+              physics: scrollPhysics,
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               padding: EdgeInsets.fromLTRB(22, 16, 22, bottomPadding),
               child: !fillViewport
