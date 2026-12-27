@@ -55,9 +55,7 @@ Future<void> login(
   await tap(tester, key('submit'));
   await tap(
     tester,
-    find.text(
-      settings.locale.languageCode == 'en' ? 'Open profile' : 'Открыть профиль',
-    ),
+    find.text(settings.locale.languageCode == 'en' ? 'Profile' : 'Профиль'),
   );
 }
 
@@ -123,7 +121,7 @@ void main() {
       await tap(tester, key('submit'));
       await tester.enterText(key('code'), '123456');
       await tap(tester, key('verify'));
-      await tap(tester, find.text('Открыть профиль'));
+      await tap(tester, find.text('Профиль'));
       expect(find.text(name), findsOneWidget);
       expect(find.text('Группа не указана'), findsOneWidget);
       expect(find.text('Студенческий ID пока не добавлен'), findsOneWidget);

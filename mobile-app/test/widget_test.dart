@@ -95,13 +95,16 @@ void main() {
       expect(find.text('aliya@astanait.edu.kz'), findsOneWidget);
       await tester.enterText(find.byKey(const ValueKey('code')), '123456');
       await tap(tester, find.byKey(const ValueKey('verify')));
-      expect(find.text('Вы вошли'), findsOneWidget);
-      expect(find.text('Алия Тест'), findsOneWidget);
+      expect(find.text('Демо-режим'), findsOneWidget);
+
       expect(
         Navigator.of(tester.element(find.byType(HomeScreen))).canPop(),
         isFalse,
       );
-      await tap(tester, find.text('Выйти'));
+      await tap(tester, find.text('Профиль'));
+      expect(find.text('Алия Тест'), findsOneWidget);
+      await tap(tester, find.byKey(const ValueKey('profile-logout')));
+      await tap(tester, find.byKey(const ValueKey('confirm-logout')));
       expect(find.text('Добро пожаловать в'), findsOneWidget);
       await disposeApp(tester);
     },
@@ -120,7 +123,7 @@ void main() {
     expect(find.text('Введи шестизначный код'), findsOneWidget);
     await tester.enterText(find.byKey(const ValueKey('code')), '123456');
     await tap(tester, find.byKey(const ValueKey('verify')));
-    expect(find.text('Вы вошли'), findsOneWidget);
+    expect(find.text('Демо-режим'), findsOneWidget);
     await disposeApp(tester);
   });
 
@@ -164,7 +167,7 @@ void main() {
         'Aitu12345!',
       );
       await tap(tester, find.byKey(const ValueKey('submit')));
-      expect(find.text('Вы вошли'), findsOneWidget);
+      expect(find.text('Демо-режим'), findsOneWidget);
       await disposeApp(tester);
     },
   );
