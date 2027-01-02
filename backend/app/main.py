@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import auth
+from . import auth, rooms
 from .config import settings
 from .db import Base, SessionLocal, engine, utcnow
 from .models import LoginSession, User, Verification
@@ -33,6 +33,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 app.include_router(auth.router)
+app.include_router(rooms.router)
 
 
 @app.get("/health")
