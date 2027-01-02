@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timezone
+from typing import Annotated
 
+from fastapi import Depends
 from sqlalchemy import MetaData
 from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
 
@@ -51,3 +53,11 @@ class Base(DeclarativeBase):
 
 engine = create_async_engine(database_url(), pool_pre_ping=True)
 SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
+
+
+async def db_session():
+    async with SessionLocal() as db:
+        yield db
+
+
+Db = Annotated[AsyncSession, Depends(db_session)]

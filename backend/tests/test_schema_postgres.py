@@ -144,6 +144,26 @@ class SchemaTests(unittest.TestCase):
                 return (await conn.execute(text("SELECT count(*) FROM reservations"))).scalar()
         self.assertEqual(self.run_async(count()), 1)
 
+    def test_seed_loads_c1_rooms_and_can_run_twice(self):
+        async def wipe_campus():
+            async with self.engine.begin() as conn:
+                await conn.execute(text("TRUNCATE reservations, rooms, floors, buildings RESTART IDENTITY CASCADE"))
+        self.run_async(wipe_campus())
+
+        env = {**os.environ, "DATABASE_URL": URL, "PYTHONDONTWRITEBYTECODE": "1"}
+        for _ in range(2):
+            result = subprocess.run([sys.executable, "-m", "app.seed"], cwd=BACKEND, env=env,
+                                    capture_output=True, text=True, timeout=120)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+        async def counts():
+            async with self.engine.connect() as conn:
+                return (await conn.execute(text(
+                    "SELECT (SELECT count(*) FROM buildings), (SELECT count(*) FROM floors), "
+                    "count(*), count(*) FILTER (WHERE bookable) FROM rooms"
+                ))).one()
+        self.assertEqual(tuple(self.run_async(counts())), (1, 3, 258, 118))
+
     def test_models_match_migrations(self):
         result = alembic("check")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

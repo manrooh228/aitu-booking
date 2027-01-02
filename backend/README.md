@@ -1,16 +1,21 @@
-# AITU Booking Auth API
+# AITU Booking API
 
-FastAPI-сервис авторизации для PostgreSQL. Реализованы `POST /auth/register`, `POST /auth/verify-email`, `POST /auth/resend-code`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` и `GET /health`. OpenAPI доступен на `/docs`.
+FastAPI-сервис для PostgreSQL. Код: `app/main.py` (создание приложения), `app/config.py` (переменные окружения), `app/db.py` (подключение), `app/models.py` (таблицы), `app/auth.py` (вход), `app/seed.py` (начальные данные).
+
+Авторизация: реализованы `POST /auth/register`, `POST /auth/verify-email`, `POST /auth/resend-code`, `POST /auth/login`, `GET /auth/me`, `POST /auth/logout` и `GET /health`. OpenAPI доступен на `/docs`.
 
 ## Регистрация на симуляторе
 
 Из корня репозитория:
 
 ```sh
-export POSTGRES_PASSWORD=aitu_local_password
+cp .env.example .env        # один раз, потом поменяй пароль в .env
 docker compose up --build -d
+docker compose exec api python -m app.seed
 curl http://127.0.0.1:8001/health
 ```
+
+В Windows PowerShell вместо `cp` используй `Copy-Item .env.example .env`. Файл `.env` в git не попадает. `app.seed` заполняет корпус C1 (EXPO): 3 этажа, 258 аудиторий, из них 118 студенты могут бронировать. Его можно запускать повторно, он обновляет аудитории и ничего не удаляет.
 
 В ответе `/health` должно быть `{"status":"ok"}`. Docker Compose запускает PostgreSQL и FastAPI. По умолчанию API доступен на порту `8001`; его можно изменить переменной `API_PORT`. Для локальной разработки без SMTP API использует код подтверждения `123456`. Этот режим не предназначен для публичного сервера.
 
@@ -67,3 +72,12 @@ TEST_DATABASE_URL=postgresql+asyncpg://aitu:PASSWORD@127.0.0.1:5433/aitu_booking
 ```
 
 Когда 20 запросов одновременно пытаются занять один слот, проигравшие получают код `23P01` (пересечение), а иногда `40P01` (deadlock: две проверки ждут друг друга, и PostgreSQL отменяет одну). В обоих случаях бронь остаётся одна, API должен отвечать на оба кода 409.
+
+## Список аудиторий
+
+Номера аудиторий берутся из планов этажей мобильного приложения (`mobile-app/lib/booking/*_floor.dart`), чтобы API и приложение называли аудитории одинаково. Правило «можно бронировать» повторяет `booking_policy.dart`. Если планы изменились, пересобери файл и снова запусти seed:
+
+```sh
+python backend/scripts/extract_rooms.py
+docker compose exec api python -m app.seed
+```

@@ -42,7 +42,9 @@ class AuthTests(unittest.TestCase):
         token = response.json()['access_token']
         self.assertIsNone(response.json()['user']['student_id'])
         headers = {'Authorization': f'Bearer {token}'}
-        self.assertEqual(self.client.get('/auth/me', headers=headers).json()['name'], 'Test Student')
+        me = self.client.get('/auth/me', headers=headers).json()
+        self.assertEqual(me['name'], 'Test Student')
+        self.assertEqual(me['role'], 'student')
         self.assertEqual(self.client.post('/auth/logout', headers=headers).status_code, 204)
         self.assertEqual(self.client.get('/auth/me', headers=headers).status_code, 401)
         self.assertEqual(self.client.post('/auth/login', json={'email': data['email'], 'password': 'wrong'}).status_code, 401)

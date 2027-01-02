@@ -1,0 +1,1808 @@
+[
+ {
+  "code": "C1.1.139",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "139",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.140",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "140",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.141",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "141",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.142",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "142",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.143",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "143",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.155",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "155",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.156",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "156",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.163",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "163",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.164",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "164",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.165",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "165",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.168",
+  "section": "C1.1",
+  "floor": 1,
+  "number": "168",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.121K",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "121K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.122K",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "122K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.123K",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "123K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.124K",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "124K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.129",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "129",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.133",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "133",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.135",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "135",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.136",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "136",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.137P",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "137P",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.138L",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "138L",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.139",
+  "section": "C1.2",
+  "floor": 1,
+  "number": "139",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.121",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "121",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.125",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "125",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.126",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "126",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.128",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "128",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.129",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "129",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.130",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "130",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.168",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "168",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.187",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "187",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.188",
+  "section": "C1.3",
+  "floor": 1,
+  "number": "188",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.221P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "221P",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.222P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "222P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.223P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "223P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.224P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "224P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.225P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "225P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.226P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "226P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.227P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "227P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.228P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "228P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.229P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "229P",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.230P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "230P",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.231P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "231P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.232P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "232P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.233P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "233P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.234P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "234P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.235P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "235P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.238K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "238K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.239K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "239K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.240K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "240K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.241K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "241K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.242K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "242K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.244K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "244K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.245K",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "245K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.246",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "246",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.248",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "248",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.250",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "250",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.251L",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "251L",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.252L",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "252L",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.253L",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "253L",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.254L",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "254L",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.255P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "255P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.256P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "256P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.260P",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "260P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.261",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "261",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.262",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "262",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.263",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "263",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.264",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "264",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.265",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "265",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.266",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "266",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.267",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "267",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.268",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "268",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.269",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "269",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.270",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "270",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.271",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "271",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.272",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "272",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.273",
+  "section": "C1.1",
+  "floor": 2,
+  "number": "273",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.221P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "221P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.222P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "222P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.223K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "223K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.224P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "224P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.225P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "225P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.226P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "226P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.227P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "227P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.228P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "228P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.229P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "229P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.230P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "230P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.231K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "231K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.232P",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "232P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.233L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "233L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.234K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "234K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.237L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "237L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.239K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "239K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.240K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "240K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.241K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "241K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.242K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "242K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.243K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "243K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.245",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "245",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.246",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "246",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.248L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "248L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.249L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "249L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.250L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "250L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.251L",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "251L",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.252K",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "252K",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.254",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "254",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.255",
+  "section": "C1.2",
+  "floor": 2,
+  "number": "255",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.221K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "221K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.222P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "222P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.223P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "223P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.224P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "224P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.225P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "225P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.226P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "226P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.227P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "227P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.228K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "228K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.229P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "229P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.230P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "230P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.231P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "231P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.232P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "232P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.233P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "233P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.234K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "234K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.235L",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "235L",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.236P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "236P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.237P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "237P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.240P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "240P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.241P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "241P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.243P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "243P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.244P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "244P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.246P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "246P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.247P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "247P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.248P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "248P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.249K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "249K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.250K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "250K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.251K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "251K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.252K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "252K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.253K",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "253K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.254L",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "254L",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.255L",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "255L",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.257P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "257P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.258P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "258P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.259P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "259P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.260P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "260P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.261P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "261P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.262P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "262P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.263P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "263P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.264L",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "264L",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.266P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "266P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.267P",
+  "section": "C1.3",
+  "floor": 2,
+  "number": "267P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.318K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "318K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.320",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "320",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.321",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "321",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.322",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "322",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.323",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "323",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.324L",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "324L",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.325",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "325",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.326L",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "326L",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.327",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "327",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.328L",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "328L",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.329",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "329",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.330",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "330",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.332",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "332",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.333",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "333",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.334L",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "334L",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.335",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "335",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.336",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "336",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.337",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "337",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.338",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "338",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.341P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "341P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.342P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "342P",
+  "bookable": false
+ },
+ {
+  "code": "C1.1.343P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "343P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.344P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "344P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.346P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "346P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.347P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "347P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.348K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "348K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.349P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "349P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.350P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "350P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.352K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "352K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.353P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "353P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.354K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "354K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.355P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "355P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.357K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "357K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.358K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "358K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.360K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "360K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.361K",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "361K",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.365P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "365P",
+  "bookable": true
+ },
+ {
+  "code": "C1.1.366P",
+  "section": "C1.1",
+  "floor": 3,
+  "number": "366P",
+  "bookable": true
+ },
+ {
+  "code": "C1.2.319",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "319",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.320",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "320",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.321",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "321",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.323",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "323",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.324",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "324",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.325",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "325",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.326",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "326",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.327",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "327",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.328",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "328",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.329",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "329",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.330",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "330",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.331",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "331",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.332",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "332",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.334",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "334",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.335",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "335",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.336",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "336",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.337",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "337",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.338",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "338",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.339",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "339",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.340",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "340",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.344",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "344",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.346",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "346",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.352",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "352",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.354",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "354",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.358",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "358",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.359",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "359",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.360",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "360",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.362",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "362",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.363",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "363",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.364",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "364",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.365",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "365",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.366",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "366",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.367",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "367",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.368",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "368",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.369",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "369",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.370",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "370",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.371",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "371",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.374",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "374",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.375",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "375",
+  "bookable": false
+ },
+ {
+  "code": "C1.2.376",
+  "section": "C1.2",
+  "floor": 3,
+  "number": "376",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.318P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "318P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.319P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "319P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.321P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "321P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.322P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "322P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.323K",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "323K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.324K",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "324K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.327K",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "327K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.328",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "328",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.331P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "331P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.337",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "337",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.338",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "338",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.339",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "339",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.340",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "340",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.341",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "341",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.342",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "342",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.343",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "343",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.344",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "344",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.345",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "345",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.346",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "346",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.352",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "352",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.353",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "353",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.354",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "354",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.355",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "355",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.356",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "356",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.357P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "357P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.358P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "358P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.359P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "359P",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.360K",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "360K",
+  "bookable": false
+ },
+ {
+  "code": "C1.3.361",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "361",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.362P",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "362P",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.365L",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "365L",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.366L",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "366L",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.367K",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "367K",
+  "bookable": true
+ },
+ {
+  "code": "C1.3.370L",
+  "section": "C1.3",
+  "floor": 3,
+  "number": "370L",
+  "bookable": true
+ }
+]
