@@ -184,15 +184,21 @@ async def login(data: LoginInput, db: Db) -> dict:
     return await issue_token(db, user)
 
 
-async def authorized(db: Db, authorization: Annotated[str | None, Header()] = None) -> tuple[User, LoginSession]:
-    token = authorization.removeprefix("Bearer ") if authorization and authorization.startswith("Bearer ") else ""
+async def session_for_token(db: AsyncSession, token: str) -> tuple[User, LoginSession] | None:
+    """User and session for a bearer token, or None if it is unknown or expired."""
     session = await db.get(LoginSession, digest(token)) if token else None
     if not session or session.expires_at.replace(tzinfo=timezone.utc) < utcnow():
-        raise HTTPException(401, "Требуется вход")
+        return None
     user = await db.get(User, session.user_id)
-    if not user:
+    return (user, session) if user else None
+
+
+async def authorized(db: Db, authorization: Annotated[str | None, Header()] = None) -> tuple[User, LoginSession]:
+    token = authorization.removeprefix("Bearer ") if authorization and authorization.startswith("Bearer ") else ""
+    current = await session_for_token(db, token)
+    if current is None:
         raise HTTPException(401, "Требуется вход")
-    return user, session
+    return current
 
 
 @router.get("/auth/me", response_model=UserOutput)
