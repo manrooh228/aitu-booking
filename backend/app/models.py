@@ -14,6 +14,7 @@ from sqlalchemy import (
     DateTime,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
@@ -150,6 +151,70 @@ class Reservation(Base):
     end_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     status: Mapped[ReservationStatus] = mapped_column(
         Enum(ReservationStatus, name="reservation_status", native_enum=False, length=20, create_constraint=True),
+        default=ReservationStatus.confirmed,
+        server_default=ReservationStatus.confirmed.value,
+    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, server_default=func.now())
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+# ---------- consultations (AIT-30, AIT-31) ----------
+
+class TeacherProfile(Base):
+    """Extra data of a user with role teacher."""
+
+    __tablename__ = "teacher_profiles"
+    user_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id", ondelete="CASCADE"), primary_key=True)
+    department: Mapped[str] = mapped_column(String(200), default="", server_default="")
+    office: Mapped[str | None] = mapped_column(String(50), nullable=True)
+
+
+class StudentTeacher(Base):
+    """Who teaches whom, for the "my teachers" filter. Filled by the admin (later from the schedule)."""
+
+    __tablename__ = "student_teachers"
+    student_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id", ondelete="CASCADE"), primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id", ondelete="CASCADE"), primary_key=True)
+
+
+class ConsultationSlot(Base):
+    """A time a teacher is free for one student. Slots of one teacher never overlap."""
+
+    __tablename__ = "consultation_slots"
+    __table_args__ = (
+        CheckConstraint("end_at > start_at", name="end_after_start"),
+        ExcludeConstraint(
+            ("teacher_id", "="),
+            (func.tstzrange(text("start_at"), text("end_at"), text("'[)'")), "&&"),
+            name="no_overlapping_consultation_slots",
+            using="gist",
+            where=text("NOT cancelled"),
+        ).ddl_if(dialect="postgresql"),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    teacher_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id", ondelete="CASCADE"), index=True)
+    start_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    end_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    location: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    cancelled: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, server_default=func.now())
+
+
+class ConsultationBooking(Base):
+    """A student's place in a slot. At most one confirmed booking per slot (partial unique index)."""
+
+    __tablename__ = "consultation_bookings"
+    __table_args__ = (
+        Index(
+            "uq_consultation_bookings_one_per_slot", "slot_id", unique=True,
+            postgresql_where=text("status = 'confirmed'"), sqlite_where=text("status = 'confirmed'"),
+        ),
+    )
+    id: Mapped[int] = mapped_column(primary_key=True)
+    slot_id: Mapped[int] = mapped_column(ForeignKey("consultation_slots.id", ondelete="CASCADE"), index=True)
+    student_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id", ondelete="CASCADE"), index=True)
+    status: Mapped[ReservationStatus] = mapped_column(
+        Enum(ReservationStatus, name="consultation_status", native_enum=False, length=20, create_constraint=True),
         default=ReservationStatus.confirmed,
         server_default=ReservationStatus.confirmed.value,
     )

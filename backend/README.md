@@ -137,3 +137,34 @@ python backend/scripts/race_check.py --students 50
 ```
 
 На ноутбуке (Docker, localhost): 50 одновременных броней одного слота дали `{201: 1, 409: 49}` за 0.43 с, в базе 1 запись, ошибок 500 в логах нет. Одиночный `POST /reservations`, 30 запросов: медиана 13.5 мс, p95 21.2 мс.
+
+## Консультации (AIT-30, AIT-31)
+
+Формат совпадает с моделями мобильного приложения (`mobile-app/lib/campus/repositories.dart`): `Teacher(id, name, department, mine)`, `Slot(id, teacher, start, minutes, occupied)`.
+
+| Кто | Запрос | Что делает |
+|---|---|---|
+| все | `GET /teachers` | преподаватели; `?mine=true` только «мои» |
+| все | `GET /teachers/{id}/slots` | будущие слоты преподавателя с флагом `occupied` |
+| преподаватель | `POST /consultations/slots` `{"start", "minutes": 20, "repeat": 3, "location": "C1.3.345"}` | создаёт слоты подряд: 3 по 20 минут |
+| преподаватель | `GET /consultations/slots/mine` | свои слоты и кто записался (`student`) |
+| преподаватель | `DELETE /consultations/slots/{id}` | убрать слот, запись студента в нём тоже отменяется |
+| студент | `POST /consultations/bookings` `{"slot": id}` | записаться, `201` |
+| студент | `GET /consultations/bookings/me` | все мои записи (предстоящие, прошедшие, отменённые) |
+| студент | `DELETE /consultations/bookings/{id}` | отменить до начала, `204` |
+
+Ошибки в том же формате `{"detail": {"code", "message"}}`: `slot_taken`, `slot_overlap`, `already_started` (409), `outside_window`, `slot_started`, `bad_time` (422), `students_only` (403), `slot_not_found`, `teacher_not_found`, `booking_not_found` (404).
+
+Правила: слот длится от 5 до 120 минут, создаётся на срок до 30 дней вперёд, слоты одного преподавателя не пересекаются (ограничение `no_overlapping_consultation_slots` в базе), на один слот записывается один студент (частичный уникальный индекс `uq_consultation_bookings_one_per_slot`). Записываться могут только студенты.
+
+«Мой преподаватель» (`mine: true`): администратор связал студента с преподавателем, или студент уже записывался к нему. Позже связь можно брать из расписания.
+
+Пока нет админ-панели, роли задаются командой (пользователь сначала регистрируется в приложении):
+
+```sh
+docker compose exec api python -m app.manage role someone@astanait.edu.kz teacher --department "Software Engineering" --office C1.3.345
+docker compose exec api python -m app.manage link 240078@astanait.edu.kz someone@astanait.edu.kz
+docker compose exec api python -m app.manage users
+```
+
+На ноутбуке (Docker): 30 студентов одновременно записываются на один слот, результат `{201: 1, 409: 29}`, ошибок 500 нет.

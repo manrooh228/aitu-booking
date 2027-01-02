@@ -68,7 +68,7 @@ class SchemaTests(unittest.TestCase):
     async def reset(self):
         async with self.engine.begin() as conn:
             await conn.execute(text(
-                "TRUNCATE reservations, class_sessions, rooms, floors, buildings, auth_users RESTART IDENTITY CASCADE"
+                "TRUNCATE consultation_bookings, consultation_slots, reservations, class_sessions, rooms, floors, buildings, auth_users RESTART IDENTITY CASCADE"
             ))
             await conn.execute(text("INSERT INTO buildings (code, name) VALUES ('C1', 'EXPO C1')"))
             await conn.execute(text("INSERT INTO floors (building_id, number) VALUES (1, 2)"))
@@ -163,6 +163,27 @@ class SchemaTests(unittest.TestCase):
                     "count(*), count(*) FILTER (WHERE bookable) FROM rooms"
                 ))).one()
         self.assertEqual(tuple(self.run_async(counts())), (1, 3, 258, 118))
+
+    def test_consultation_constraints(self):
+        async def slot(start, minutes=20, teacher=1):
+            async with self.engine.begin() as conn:
+                return (await conn.execute(text(
+                    "INSERT INTO consultation_slots (teacher_id, start_at, end_at) VALUES (:t, :s, :e) RETURNING id"
+                ), {"t": teacher, "s": start, "e": start + timedelta(minutes=minutes)})).scalar()
+
+        async def take(slot_id, student, state="confirmed"):
+            async with self.engine.begin() as conn:
+                await conn.execute(text(
+                    "INSERT INTO consultation_bookings (slot_id, student_id, status) VALUES (:s, :u, :st)"
+                ), {"s": slot_id, "u": student, "st": state})
+
+        first = self.run_async(slot(T0))
+        self.assert_rejected(slot(T0 + timedelta(minutes=10)), "23P01")   # same teacher, overlapping
+        self.run_async(slot(T0 + timedelta(minutes=20)))                  # right after: fine
+        self.run_async(slot(T0, teacher=2))                               # other teacher: fine
+        self.run_async(take(first, 1, "cancelled"))
+        self.run_async(take(first, 1))
+        self.assert_rejected(take(first, 2), "23505")                    # one student per slot
 
     def test_models_match_migrations(self):
         result = alembic("check")
