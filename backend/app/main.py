@@ -15,76 +15,22 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI, Header, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, select
-from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-def database_url() -> str:
-    value = os.environ.get("DATABASE_URL")
-    if not value:
-        raise RuntimeError("DATABASE_URL is required")
-    if value.startswith("postgresql://") or value.startswith("postgres://"):
-        value = "postgresql+asyncpg://" + value.split("://", 1)[1]
-    elif value.startswith("sqlite://"):
-        value = "sqlite+aiosqlite://" + value.split("://", 1)[1]
-    if value.startswith("postgresql+asyncpg://"):
-        # Neon supplies sslmode=require in its connection string. asyncpg uses ssl=require.
-        from sqlalchemy.engine import make_url
-        url = make_url(value)
-        options = dict(url.query)
-        sslmode = options.pop("sslmode", None)
-        if sslmode:
-            if sslmode not in {"require", "verify-ca", "verify-full"}:
-                raise ValueError("Neon PostgreSQL requires TLS")
-            options["ssl"] = sslmode
-        value = url.set(query=options).render_as_string(hide_password=False)
-    return value
+from .db import Base, SessionLocal, engine, utcnow
+from .models import LoginSession, User, Verification
 
-
-engine = create_async_engine(database_url(), pool_pre_ping=True)
-SessionLocal = async_sessionmaker(engine, expire_on_commit=False)
-
-
-def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-class Base(DeclarativeBase):
-    pass
-
-
-class User(Base):
-    __tablename__ = "auth_users"
-    id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(String(200))
-    email: Mapped[str] = mapped_column(String(320), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(256))
-    verified: Mapped[bool] = mapped_column(Boolean, default=False)
-    group_name: Mapped[str | None] = mapped_column(String(50), nullable=True)
-    student_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
-
-
-class Verification(Base):
-    __tablename__ = "auth_verifications"
-    user_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id"), primary_key=True)
-    code_hash: Mapped[str] = mapped_column(String(64))
-    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    resend_after: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    attempts: Mapped[int] = mapped_column(Integer, default=0)
-
-
-class LoginSession(Base):
-    __tablename__ = "auth_sessions"
-    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
-    user_id: Mapped[int] = mapped_column(ForeignKey("auth_users.id"), index=True)
-    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+__all__ = ["app", "SessionLocal", "User", "Verification", "LoginSession", "utcnow"]
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initial schema only. create_all does not alter existing tables.
-    async with engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
+    # PostgreSQL schema comes from Alembic (alembic upgrade head).
+    # SQLite is only used by unit tests, there the tables are created directly.
+    if engine.dialect.name == "sqlite":
+        async with engine.begin() as connection:
+            await connection.run_sync(Base.metadata.create_all)
     yield
     await engine.dispose()
 
